@@ -53,6 +53,42 @@ test("pages carry SEO tags", async () => {
   }
 });
 
+test("the descriptions Bing called short now sit in the band, and a service or region page says its own thing", async () => {
+  // A search snippet shows about 150–160 characters of an English description and 75–85 of a Chinese one; shorter
+  // reads thin (Bing Webmaster flagged these five), longer is cut. Each page's wording is its own: a page must not
+  // just repeat the shared template with the name swapped.
+  const band = { en: [150, 160], "zh-CN": [75, 85], "zh-TW": [75, 85] };
+  const dec = s => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+  const en = (await import("../src/i18n/en.mjs")).default, ko = (await import("../src/i18n/ko.mjs")).default;
+  const fill = (s, v) => fillIn(s, v, ko.josa_fin);
+  const spaced = s => s.replace(/([぀-ヿ㐀-鿿])([A-Za-z0-9])/g, "$1 $2").replace(/([A-Za-z0-9])([぀-ヿ㐀-鿿])/g, "$1 $2");
+  for (const [lang, slug] of LANGS) {
+    const d = (await import(`../src/i18n/${lang}.mjs`)).default, T = k => d[k] ?? en[k], pre = slug ? slug + "/" : "";
+    const desc = async p => dec(/<meta name="description" content="([^"]*)">/.exec(await page(pre + p))[1]);
+    // the status page: the server in Tokyo, the numbers and what they are for
+    const s = await desc("status/");
+    if (band[lang]) assert.ok([...s].length >= band[lang][0] && [...s].length <= band[lang][1], lang + "/status/ " + [...s].length + " chars");
+    // a service page runs 10 round trips from your browser and separates your network from the service
+    for (const id of ["nintendo", "github"]) {
+      const one = await desc(id + "/");
+      if (band[lang]) assert.ok([...one].length >= band[lang][0] && [...one].length <= band[lang][1], lang + "/" + id + "/ " + [...one].length + " chars");
+      const name = serviceName([...SERVICES, ...Object.values(PACKS).flat()].find(x => x.id === id), lang);
+      assert.notEqual(one, fill(T("lp_desc"), { s: name }), lang + "/" + id + "/ repeats the shared service template");
+    }
+    // a region page names its sites and who it is for; each region reads differently
+    const regions = {};
+    for (const r of ["na", "kr"]) {
+      const one = await desc("region/" + r + "/");
+      if (band[lang]) assert.ok([...one].length >= band[lang][0] && [...one].length <= band[lang][1], lang + "/region/" + r + "/ " + [...one].length + " chars");
+      const list = PACKS[r].map(x => serviceName(x, lang)).join(T("v_join")), g = fill(T("lg_region"), { r: T("pk_" + r) });
+      assert.notEqual(one, spaced(fill(T("lg_desc"), { g, list })), lang + "/region/" + r + "/ repeats the shared region template");
+      assert.ok(one.includes(PACKS[r][0] && serviceName(PACKS[r][0], lang)), lang + "/region/" + r + "/ does not name its sites");
+      regions[r] = one;
+    }
+    assert.notEqual(regions.na, regions.kr, lang + ": the two regions share one description");
+  }
+});
+
 test("home, service and group pages each get their own layout; every footer links the pages of its language", async () => {
   const en = (await import("../src/i18n/en.mjs")).default, langOfSlug = new Map(LANGS.map(([l, s]) => [s, l])), landCache = new Map();
   for (const p of pages) {

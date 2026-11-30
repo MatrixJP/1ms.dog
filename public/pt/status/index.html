@@ -5,7 +5,7 @@
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("1ms:theme");s=localStorage.getItem("1ms:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(/[/]c[/][^/]+[/][^/]+[/]?$/.test(location.pathname))d.classList.add("cmp");if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!=="en"){var r=location.pathname.match(/[/](r[/][^/]+|c[/][^/]+[/][^/]+)[/]?$/);location.replace(P[l]+(r?r[0].slice(1):"")+location.hash)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Status dos serviços a partir de Tóquio: latência e disponibilidade de 82 serviços · 1ms.dog</title>
-<meta name="description" content="A cada hora, o servidor do 1ms.dog em Tóquio mede o tempo de ida e volta HTTPS até 82 serviços no mundo todo: a latência atual, a tendência de 24 horas e a disponibilidade em 24 horas e 7 dias.">
+<meta name="description" content="Nosso servidor em Tóquio mede a cada hora a ida e volta HTTPS para 82 serviços e desenha 24 horas: valor atual, tendência e disponibilidade, para separar uma queda de uma rota lenta.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1ms.dog">
 <meta property="og:title" content="Status dos serviços a partir de Tóquio: latência e disponibilidade de 82 serviços · 1ms.dog">
-<meta property="og:description" content="A cada hora, o servidor do 1ms.dog em Tóquio mede o tempo de ida e volta HTTPS até 82 serviços no mundo todo: a latência atual, a tendência de 24 horas e a disponibilidade em 24 horas e 7 dias.">
+<meta property="og:description" content="Nosso servidor em Tóquio mede a cada hora a ida e volta HTTPS para 82 serviços e desenha 24 horas: valor atual, tendência e disponibilidade, para separar uma queda de uma rota lenta.">
 <meta property="og:url" content="https://1ms.dog/pt/status/">
 <meta property="og:image" content="https://1ms.dog/og/pt.png">
 <meta property="og:locale" content="pt_BR">
@@ -61,7 +61,7 @@
   <main>
     <section class="card st-hero">
       <h1>Status dos serviços a partir de Tóquio</h1>
-      <p class="intro">A cada hora, o servidor do 1ms.dog em Tóquio mede o tempo de ida e volta HTTPS até 82 serviços no mundo todo: a latência atual, a tendência de 24 horas e a disponibilidade em 24 horas e 7 dias.</p>
+      <p class="intro">Nosso servidor em Tóquio mede a cada hora a ida e volta HTTPS para 82 serviços e desenha 24 horas: valor atual, tendência e disponibilidade, para separar uma queda de uma rota lenta.</p>
       <div class="st-acts"><p class="st-meta" id="stMeta" aria-live="polite">…</p><a class="btn pri" href="/pt/">Teste a partir da sua conexão</a></div>
     </section>
     <section class="card st-list">

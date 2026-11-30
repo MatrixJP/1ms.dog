@@ -106,7 +106,7 @@ export async function build({ check = false } = {}) {
   // every page is indexed in every language, so its hreflang lists all of them
   const altsOf = sub => langs.filter(([l]) => indexed(l, sub));
   const path = (slug, sub) => "/" + (slug ? slug + "/" : "") + (sub ? sub + "/" : "");
-  const RUNTIME_SKIP = new Set(["docs", "egress_link", "seo_title", "seo_desc", "seo_kw", "og_sub", "lede", "lp_title", "lp_desc", "lp_intro", "lp_h1", "lp_kw", "lp_peers", "lp_via", "lp_via_same", "land", "lg_title", "lg_desc", "lg_h1", "lg_kw", "lg_intro", "lg_about", "lg_region", "sm_cats", "sm_regions", "grp_best", "grp_worst", "sitemap_h", "sm_item", "cta_h", "cta_d", "cta_btn", "one_med", "one_cold", "one_jit",
+  const RUNTIME_SKIP = new Set(["docs", "egress_link", "seo_title", "seo_desc", "seo_kw", "og_sub", "lede", "lp_title", "lp_desc", "lp_desc_nintendo", "lp_desc_github", "lp_intro", "lp_h1", "lp_kw", "lp_peers", "lp_via", "lp_via_same", "land", "lg_title", "lg_desc", "lg_desc_na", "lg_desc_kr", "lg_h1", "lg_kw", "lg_intro", "lg_about", "lg_region", "sm_cats", "sm_regions", "grp_best", "grp_worst", "sitemap_h", "sm_item", "cta_h", "cta_d", "cta_btn", "one_med", "one_cold", "one_jit",
     "name", "h1", "lang_label", "faq_h", "pack", "exit_h", "test_mine", "r_title_one", "r_title_other", "r_one"]);
   // static text the page already shows, and region names (only the server-rendered picker uses them)
   const runtimeKey = k => !RUNTIME_SKIP.has(k) && !k.startsWith("pk_") && !k.startsWith("a_") && !k.startsWith("ss_");
@@ -129,7 +129,10 @@ export async function build({ check = false } = {}) {
       const gn = g ? gName(g) : "", gList = g ? g.members.map(sn) : [];
       const url = SITE + path(slug, sub);
       const title = s ? fill(T("lp_title"), { s: sn(s) }) : g ? spaced(fill(T("lg_title"), { g: gn, list: gList.slice(0, 4).join(T("v_join")) })) : T("seo_title");
-      const desc = s ? fill(T("lp_desc"), { s: sn(s) }) : g ? spaced(fill(T("lg_desc"), { g: gn, list: gList.join(T("v_join")) })) : T("seo_desc");
+      // a page with its own wording (lp_desc_<id>, lg_desc_<id>): the shared template's length follows the name, and a
+      // search result for one service should say why that service is worth timing, not only repeat the template
+      const own = s ? "lp_desc_" + s.id : g ? "lg_desc_" + g.id : "", ownS = own && own in en ? fill(T(own), { s: s ? sn(s) : "", g: gn, list: gList.join(T("v_join")) }) : "";
+      const desc = ownS ? (g ? spaced(ownS) : ownS) : s ? fill(T("lp_desc"), { s: sn(s) }) : g ? spaced(fill(T("lg_desc"), { g: gn, list: gList.join(T("v_join")) })) : T("seo_desc");
       const h1 = s ? fill(T("lp_h1"), { s: sn(s) }) : g ? spaced(fill(T("lg_h1"), { g: gn })) : T("h1");
       // hreflang lists the languages where this page is indexed; x-default is the English one when it is
       const alts = altsOf(sub).map(([l, sl]) => `<link rel="alternate" hreflang="${l}" href="${SITE + path(sl, sub)}">`).join("\n") +

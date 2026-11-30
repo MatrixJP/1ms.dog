@@ -5,7 +5,7 @@
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("1ms:theme");s=localStorage.getItem("1ms:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(/[/]c[/][^/]+[/][^/]+[/]?$/.test(location.pathname))d.classList.add("cmp");if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!=="en"){var r=location.pathname.match(/[/](r[/][^/]+|c[/][^/]+[/][^/]+)[/]?$/);location.replace(P[l]+(r?r[0].slice(1):"")+location.hash)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dienststatus aus Tokio: Latenz und Verfügbarkeit von 82 Diensten · 1ms.dog</title>
-<meta name="description" content="Jede Stunde misst der Server von 1ms.dog in Tokio die HTTPS-Antwortzeit zu 82 Diensten weltweit: aktuelle Latenz, Verlauf über 24 Stunden und Verfügbarkeit über 24 Stunden und 7 Tage.">
+<meta name="description" content="Unser Server in Tokio misst stündlich den HTTPS-Hin-und-Rückweg zu 82 Diensten und zeichnet 24 Stunden auf: aktueller Wert, Verlauf und Verfügbarkeit, um einen Ausfall von einer langsamen Route zu trennen.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1ms.dog">
 <meta property="og:title" content="Dienststatus aus Tokio: Latenz und Verfügbarkeit von 82 Diensten · 1ms.dog">
-<meta property="og:description" content="Jede Stunde misst der Server von 1ms.dog in Tokio die HTTPS-Antwortzeit zu 82 Diensten weltweit: aktuelle Latenz, Verlauf über 24 Stunden und Verfügbarkeit über 24 Stunden und 7 Tage.">
+<meta property="og:description" content="Unser Server in Tokio misst stündlich den HTTPS-Hin-und-Rückweg zu 82 Diensten und zeichnet 24 Stunden auf: aktueller Wert, Verlauf und Verfügbarkeit, um einen Ausfall von einer langsamen Route zu trennen.">
 <meta property="og:url" content="https://1ms.dog/de/status/">
 <meta property="og:image" content="https://1ms.dog/og/de.png">
 <meta property="og:locale" content="de_DE">
@@ -61,7 +61,7 @@
   <main>
     <section class="card st-hero">
       <h1>Dienststatus aus Tokio</h1>
-      <p class="intro">Jede Stunde misst der Server von 1ms.dog in Tokio die HTTPS-Antwortzeit zu 82 Diensten weltweit: aktuelle Latenz, Verlauf über 24 Stunden und Verfügbarkeit über 24 Stunden und 7 Tage.</p>
+      <p class="intro">Unser Server in Tokio misst stündlich den HTTPS-Hin-und-Rückweg zu 82 Diensten und zeichnet 24 Stunden auf: aktueller Wert, Verlauf und Verfügbarkeit, um einen Ausfall von einer langsamen Route zu trennen.</p>
       <div class="st-acts"><p class="st-meta" id="stMeta" aria-live="polite">…</p><a class="btn pri" href="/de/">Mit deiner eigenen Verbindung testen</a></div>
     </section>
     <section class="card st-list">

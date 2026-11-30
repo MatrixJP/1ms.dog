@@ -5,7 +5,7 @@
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("1ms:theme");s=localStorage.getItem("1ms:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(/[/]c[/][^/]+[/][^/]+[/]?$/.test(location.pathname))d.classList.add("cmp");if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!=="en"){var r=location.pathname.match(/[/](r[/][^/]+|c[/][^/]+[/][^/]+)[/]?$/);location.replace(P[l]+(r?r[0].slice(1):"")+location.hash)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>服务状态（东京视角）：82 个服务的延迟和可用率 · 1ms.dog</title>
-<meta name="description" content="1ms.dog 的东京服务器每小时测一次到全球 82 个服务的 HTTPS 往返延迟：最新延迟、24 小时走势，以及 24 小时和 7 天的可用率。">
+<meta name="description" content="1ms.dog 在东京的服务器每小时测一次全球 82 个服务的 HTTPS 延迟：最新值、24 小时走势和可用率，用来分清是服务出问题，还是只有你这条线路慢。">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1ms.dog">
 <meta property="og:title" content="服务状态（东京视角）：82 个服务的延迟和可用率 · 1ms.dog">
-<meta property="og:description" content="1ms.dog 的东京服务器每小时测一次到全球 82 个服务的 HTTPS 往返延迟：最新延迟、24 小时走势，以及 24 小时和 7 天的可用率。">
+<meta property="og:description" content="1ms.dog 在东京的服务器每小时测一次全球 82 个服务的 HTTPS 延迟：最新值、24 小时走势和可用率，用来分清是服务出问题，还是只有你这条线路慢。">
 <meta property="og:url" content="https://1ms.dog/zh-cn/status/">
 <meta property="og:image" content="https://1ms.dog/og/zh-cn.png">
 <meta property="og:locale" content="zh_CN">
@@ -61,7 +61,7 @@
   <main>
     <section class="card st-hero">
       <h1>服务状态（东京视角）</h1>
-      <p class="intro">1ms.dog 的东京服务器每小时测一次到全球 82 个服务的 HTTPS 往返延迟：最新延迟、24 小时走势，以及 24 小时和 7 天的可用率。</p>
+      <p class="intro">1ms.dog 在东京的服务器每小时测一次全球 82 个服务的 HTTPS 延迟：最新值、24 小时走势和可用率，用来分清是服务出问题，还是只有你这条线路慢。</p>
       <div class="st-acts"><p class="st-meta" id="stMeta" aria-live="polite">…</p><a class="btn pri" href="/zh-cn/">用你自己的网络测一次</a></div>
     </section>
     <section class="card st-list">

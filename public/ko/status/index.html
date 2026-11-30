@@ -5,7 +5,7 @@
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("1ms:theme");s=localStorage.getItem("1ms:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(/[/]c[/][^/]+[/][^/]+[/]?$/.test(location.pathname))d.classList.add("cmp");if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!=="en"){var r=location.pathname.match(/[/](r[/][^/]+|c[/][^/]+[/][^/]+)[/]?$/);location.replace(P[l]+(r?r[0].slice(1):"")+location.hash)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>도쿄에서 본 서비스 상태: 서비스 82개의 지연 시간과 가동률 · 1ms.dog</title>
-<meta name="description" content="1ms.dog의 도쿄 서버가 1시간마다 전 세계 서비스 82개까지의 HTTPS 왕복 시간을 잽니다. 최신 지연 시간, 24시간 추이, 24시간과 7일 가동률을 볼 수 있습니다.">
+<meta name="description" content="1ms.dog의 도쿄 서버가 매시간 전 세계 82개 서비스의 HTTPS 왕복 지연을 측정합니다. 최신 값, 24시간 추이, 가동률로 서비스 장애인지 내 회선 문제인지 가릴 수 있습니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1ms.dog">
 <meta property="og:title" content="도쿄에서 본 서비스 상태: 서비스 82개의 지연 시간과 가동률 · 1ms.dog">
-<meta property="og:description" content="1ms.dog의 도쿄 서버가 1시간마다 전 세계 서비스 82개까지의 HTTPS 왕복 시간을 잽니다. 최신 지연 시간, 24시간 추이, 24시간과 7일 가동률을 볼 수 있습니다.">
+<meta property="og:description" content="1ms.dog의 도쿄 서버가 매시간 전 세계 82개 서비스의 HTTPS 왕복 지연을 측정합니다. 최신 값, 24시간 추이, 가동률로 서비스 장애인지 내 회선 문제인지 가릴 수 있습니다.">
 <meta property="og:url" content="https://1ms.dog/ko/status/">
 <meta property="og:image" content="https://1ms.dog/og/ko.png">
 <meta property="og:locale" content="ko_KR">
@@ -61,7 +61,7 @@
   <main>
     <section class="card st-hero">
       <h1>도쿄에서 본 서비스 상태</h1>
-      <p class="intro">1ms.dog의 도쿄 서버가 1시간마다 전 세계 서비스 82개까지의 HTTPS 왕복 시간을 잽니다. 최신 지연 시간, 24시간 추이, 24시간과 7일 가동률을 볼 수 있습니다.</p>
+      <p class="intro">1ms.dog의 도쿄 서버가 매시간 전 세계 82개 서비스의 HTTPS 왕복 지연을 측정합니다. 최신 값, 24시간 추이, 가동률로 서비스 장애인지 내 회선 문제인지 가릴 수 있습니다.</p>
       <div class="st-acts"><p class="st-meta" id="stMeta" aria-live="polite">…</p><a class="btn pri" href="/ko/">내 연결로 테스트하기</a></div>
     </section>
     <section class="card st-list">

@@ -5,7 +5,7 @@
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("1ms:theme");s=localStorage.getItem("1ms:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(/[/]c[/][^/]+[/][^/]+[/]?$/.test(location.pathname))d.classList.add("cmp");if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!=="en"){var r=location.pathname.match(/[/](r[/][^/]+|c[/][^/]+[/][^/]+)[/]?$/);location.replace(P[l]+(r?r[0].slice(1):"")+location.hash)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>東京から見たサービス状況：82 サービスの遅延と稼働率 · 1ms.dog</title>
-<meta name="description" content="1ms.dog の東京サーバーが 1 時間ごとに世界の 82 サービスへの HTTPS 往復時間を計測。最新の遅延、24 時間の推移、24 時間と 7 日間の稼働率がわかります。">
+<meta name="description" content="1ms.dog の東京サーバーが毎時、世界 82 サービスの HTTPS 遅延を測ります。最新値・24 時間の推移・稼働率で、サービス障害か自分の回線かを切り分けられます。">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1ms.dog">
 <meta property="og:title" content="東京から見たサービス状況：82 サービスの遅延と稼働率 · 1ms.dog">
-<meta property="og:description" content="1ms.dog の東京サーバーが 1 時間ごとに世界の 82 サービスへの HTTPS 往復時間を計測。最新の遅延、24 時間の推移、24 時間と 7 日間の稼働率がわかります。">
+<meta property="og:description" content="1ms.dog の東京サーバーが毎時、世界 82 サービスの HTTPS 遅延を測ります。最新値・24 時間の推移・稼働率で、サービス障害か自分の回線かを切り分けられます。">
 <meta property="og:url" content="https://1ms.dog/ja/status/">
 <meta property="og:image" content="https://1ms.dog/og/ja.png">
 <meta property="og:locale" content="ja_JP">
@@ -61,7 +61,7 @@
   <main>
     <section class="card st-hero">
       <h1>東京から見たサービス状況</h1>
-      <p class="intro">1ms.dog の東京サーバーが 1 時間ごとに世界の 82 サービスへの HTTPS 往復時間を計測。最新の遅延、24 時間の推移、24 時間と 7 日間の稼働率がわかります。</p>
+      <p class="intro">1ms.dog の東京サーバーが毎時、世界 82 サービスの HTTPS 遅延を測ります。最新値・24 時間の推移・稼働率で、サービス障害か自分の回線かを切り分けられます。</p>
       <div class="st-acts"><p class="st-meta" id="stMeta" aria-live="polite">…</p><a class="btn pri" href="/ja/">自分の回線でテストする</a></div>
     </section>
     <section class="card st-list">

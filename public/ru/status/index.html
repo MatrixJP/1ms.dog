@@ -5,7 +5,7 @@
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("1ms:theme");s=localStorage.getItem("1ms:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(/[/]c[/][^/]+[/][^/]+[/]?$/.test(location.pathname))d.classList.add("cmp");if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!=="en"){var r=location.pathname.match(/[/](r[/][^/]+|c[/][^/]+[/][^/]+)[/]?$/);location.replace(P[l]+(r?r[0].slice(1):"")+location.hash)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Состояние сервисов из Токио: задержка и доступность · 1ms.dog</title>
-<meta name="description" content="Каждый час сервер 1ms.dog в Токио измеряет время HTTPS-ответа крупных сервисов по всему миру (всего 82): текущую задержку, ход за 24 часа и доступность за 24 часа и 7 дней.">
+<meta name="description" content="Наш сервер в Токио каждый час измеряет HTTPS-обмен с 82 сервисами и строит график за 24 часа: текущее значение, динамика и доступность — так сбой не спутать с медленным маршрутом.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1ms.dog">
 <meta property="og:title" content="Состояние сервисов из Токио: задержка и доступность · 1ms.dog">
-<meta property="og:description" content="Каждый час сервер 1ms.dog в Токио измеряет время HTTPS-ответа крупных сервисов по всему миру (всего 82): текущую задержку, ход за 24 часа и доступность за 24 часа и 7 дней.">
+<meta property="og:description" content="Наш сервер в Токио каждый час измеряет HTTPS-обмен с 82 сервисами и строит график за 24 часа: текущее значение, динамика и доступность — так сбой не спутать с медленным маршрутом.">
 <meta property="og:url" content="https://1ms.dog/ru/status/">
 <meta property="og:image" content="https://1ms.dog/og/ru.png">
 <meta property="og:locale" content="ru_RU">
@@ -61,7 +61,7 @@
   <main>
     <section class="card st-hero">
       <h1>Состояние сервисов из Токио</h1>
-      <p class="intro">Каждый час сервер 1ms.dog в Токио измеряет время HTTPS-ответа крупных сервисов по всему миру (всего 82): текущую задержку, ход за 24 часа и доступность за 24 часа и 7 дней.</p>
+      <p class="intro">Наш сервер в Токио каждый час измеряет HTTPS-обмен с 82 сервисами и строит график за 24 часа: текущее значение, динамика и доступность — так сбой не спутать с медленным маршрутом.</p>
       <div class="st-acts"><p class="st-meta" id="stMeta" aria-live="polite">…</p><a class="btn pri" href="/ru/">Проверить своё подключение</a></div>
     </section>
     <section class="card st-list">

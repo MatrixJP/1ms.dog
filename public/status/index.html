@@ -5,7 +5,7 @@
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("1ms:theme");s=localStorage.getItem("1ms:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(/[/]c[/][^/]+[/][^/]+[/]?$/.test(location.pathname))d.classList.add("cmp");if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!=="en"){var r=location.pathname.match(/[/](r[/][^/]+|c[/][^/]+[/][^/]+)[/]?$/);location.replace(P[l]+(r?r[0].slice(1):"")+location.hash)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Service status from Tokyo: latency and uptime of 82 services · 1ms.dog</title>
-<meta name="description" content="Every hour, 1ms.dog's server in Tokyo times HTTPS round trips to 82 services worldwide: the latest latency, the 24-hour trend, and uptime over 24 hours and 7 days.">
+<meta name="description" content="Our server in Tokyo times HTTPS round trips to 82 services hourly and plots 24 hours: latest, trend and uptime, so an outage is easy to tell from a slow route.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1ms.dog">
 <meta property="og:title" content="Service status from Tokyo: latency and uptime of 82 services · 1ms.dog">
-<meta property="og:description" content="Every hour, 1ms.dog's server in Tokyo times HTTPS round trips to 82 services worldwide: the latest latency, the 24-hour trend, and uptime over 24 hours and 7 days.">
+<meta property="og:description" content="Our server in Tokyo times HTTPS round trips to 82 services hourly and plots 24 hours: latest, trend and uptime, so an outage is easy to tell from a slow route.">
 <meta property="og:url" content="https://1ms.dog/status/">
 <meta property="og:image" content="https://1ms.dog/og/en.png">
 <meta property="og:locale" content="en_US">
@@ -61,7 +61,7 @@
   <main>
     <section class="card st-hero">
       <h1>Service status from Tokyo</h1>
-      <p class="intro">Every hour, 1ms.dog's server in Tokyo times HTTPS round trips to 82 services worldwide: the latest latency, the 24-hour trend, and uptime over 24 hours and 7 days.</p>
+      <p class="intro">Our server in Tokyo times HTTPS round trips to 82 services hourly and plots 24 hours: latest, trend and uptime, so an outage is easy to tell from a slow route.</p>
       <div class="st-acts"><p class="st-meta" id="stMeta" aria-live="polite">…</p><a class="btn pri" href="/">Test from your own connection</a></div>
     </section>
     <section class="card st-list">

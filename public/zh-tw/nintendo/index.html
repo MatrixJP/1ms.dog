@@ -5,7 +5,7 @@
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("1ms:theme");s=localStorage.getItem("1ms:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(/[/]c[/][^/]+[/][^/]+[/]?$/.test(location.pathname))d.classList.add("cmp");if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!=="en"){var r=location.pathname.match(/[/](r[/][^/]+|c[/][^/]+[/][^/]+)[/]?$/);location.replace(P[l]+(r?r[0].slice(1):"")+location.hash)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nintendo 延遲測試：Nintendo 很慢、連不上？線上檢測 · 1ms.dog</title>
-<meta name="description" content="在瀏覽器裡測 Nintendo 的真實延遲：連續測 10 次到 Nintendo 的 HTTPS 往返，給出中位延遲、首次連線時間和抖動，同時顯示你的出口 IP 和電信業者。免費，免註冊。">
+<meta name="description" content="在瀏覽器裡測你到 Nintendo 的延遲：10 次真實 HTTPS 往返取中位數，給出首次連線、抖動和出口 IP；Nintendo 慢時，分清是本地網路還是服務。">
 <meta name="keywords" content="Nintendo延遲, Nintendo測速, Nintendo ping, Nintendo很慢, Nintendo連不上, Nintendo連線測試, Nintendo lag">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="application-name" content="1ms.dog">
@@ -29,7 +29,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1ms.dog">
 <meta property="og:title" content="Nintendo 延遲測試：Nintendo 很慢、連不上？線上檢測 · 1ms.dog">
-<meta property="og:description" content="在瀏覽器裡測 Nintendo 的真實延遲：連續測 10 次到 Nintendo 的 HTTPS 往返，給出中位延遲、首次連線時間和抖動，同時顯示你的出口 IP 和電信業者。免費，免註冊。">
+<meta property="og:description" content="在瀏覽器裡測你到 Nintendo 的延遲：10 次真實 HTTPS 往返取中位數，給出首次連線、抖動和出口 IP；Nintendo 慢時，分清是本地網路還是服務。">
 <meta property="og:url" content="https://1ms.dog/zh-tw/nintendo/">
 <meta property="og:image" content="https://1ms.dog/og/zh-tw.png">
 <meta property="og:image:width" content="1200">
@@ -46,9 +46,9 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nintendo 延遲測試：Nintendo 很慢、連不上？線上檢測 · 1ms.dog">
-<meta name="twitter:description" content="在瀏覽器裡測 Nintendo 的真實延遲：連續測 10 次到 Nintendo 的 HTTPS 往返，給出中位延遲、首次連線時間和抖動，同時顯示你的出口 IP 和電信業者。免費，免註冊。">
+<meta name="twitter:description" content="在瀏覽器裡測你到 Nintendo 的延遲：10 次真實 HTTPS 往返取中位數，給出首次連線、抖動和出口 IP；Nintendo 慢時，分清是本地網路還是服務。">
 <meta name="twitter:image" content="https://1ms.dog/og/zh-tw.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"從你的網路連 Nintendo 有多快？","url":"https://1ms.dog/zh-tw/nintendo/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"在瀏覽器裡測 Nintendo 的真實延遲：連續測 10 次到 Nintendo 的 HTTPS 往返，給出中位延遲、首次連線時間和抖動，同時顯示你的出口 IP 和電信業者。免費，免註冊。","inLanguage":"zh-TW","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/zh-tw/"},{"@type":"ListItem","position":2,"name":"Nintendo","item":"https://1ms.dog/zh-tw/nintendo/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"從你的網路連 Nintendo 有多快？","url":"https://1ms.dog/zh-tw/nintendo/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"在瀏覽器裡測你到 Nintendo 的延遲：10 次真實 HTTPS 往返取中位數，給出首次連線、抖動和出口 IP；Nintendo 慢時，分清是本地網路還是服務。","inLanguage":"zh-TW","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/zh-tw/"},{"@type":"ListItem","position":2,"name":"Nintendo","item":"https://1ms.dog/zh-tw/nintendo/"}]}]}</script>
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/app.5e607ea370.css">
 </head>
