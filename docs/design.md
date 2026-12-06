@@ -162,6 +162,21 @@ GitHub mark in the command-line dialog, and the status page's 24-hour lines) mus
 compare page's share button, which this repository's Worker writes into the HTML. `npm test` fails on a runtime `<svg`
 without it, and the Worker test checks the compare page's.
 
+## A page's script must start without the network
+
+The script draws the result links and the exit panel before any request answers. A throw in that first pass leaves
+the page on "finding your exit IP" forever: nothing measures, no result, no share button, and the same in every
+language. On 2026-12-06 `/disneyplus/` did exactly that (#169): the sentence for the "unlock check" link looked the
+service up in the global list, but Disney+ is only in a regional pack, the lookup found nothing and `serviceName` read
+`.names` of `undefined`. ESPN, Target and the other local favorites had the same latent bug, waiting on the same
+"does this service have an unlock page" branch.
+
+So a service is looked up by id across the global list **and** the packs (`byId` in `src/app.js`), and `npm test`
+starts every page's script against a synthetic DOM (`test/smoke.mjs`) with a network that never answers: the home,
+group and status pages in both markets, and every service page — global and local — in two languages. The test fails
+if the script throws or if the result links are not drawn. Running the script in a real browser (`npm run dev`) is
+still the fuller check for anything that needs layout or painting.
+
 ## Words
 
 - A local brand whose name is written in another script carries `names` in `src/services.mjs` for all 10 languages

@@ -11,6 +11,9 @@
   const t = (k, v) => v ? fillIn(L[k] ?? k, v, L.josa_fin) : L[k] ?? k;
   const tn = (k, n, v) => t(pluralKey(L, k, n, LANG), v);   // a counted line, in the right plural form
   const nm = svc => serviceName(svc, LANG);                  // a service's name in this page's language (src/lib.mjs)
+  // Every service page has one of its own; a local favorite (Disney+, ESPN, LINE…) is only in a regional pack, not in
+  // the global list, so a lookup in SVC.list alone finds nothing (that crashed /disneyplus/ on 2026-12-06, #169).
+  const byId = id => [...SVC.list, ...Object.values(SVC.packs).flat()].find(s => s.id === id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   // Connection Checkup (check.1ms.dog; 1ms-shell docs/checkup.md) frames the home page with ?embed=checkup. Only when
@@ -417,13 +420,14 @@
   // the IP that AI services see (EgressLens checks these), a service the unlock check covers to its page there, every
   // page to the speed test
   const EGRESS_AI = ["chatgpt", "claude", "grok", "copilot"];
-  {
+  function renderVLinks() {
     const l = [!CHECK && toolHref("check") && ext("check", "", t("l_check")),
-      D.spot && EGRESS_AI.includes(D.spot) && toolHref("egress") && ext("egress", "chatgpt-ip/", t("l_ai", { s: nm(SVC.list.find(s => s.id === D.spot)) })),
-      D.spot && SVC.unlock[D.spot] && toolHref("unlock") && ext("unlock", SVC.unlock[D.spot] + "/", t("unlock_one", { s: nm(SVC.list.find(s => s.id === D.spot)) })),
+      D.spot && EGRESS_AI.includes(D.spot) && toolHref("egress") && ext("egress", "chatgpt-ip/", t("l_ai", { s: nm(byId(D.spot)) })),
+      D.spot && SVC.unlock[D.spot] && toolHref("unlock") && ext("unlock", SVC.unlock[D.spot] + "/", t("unlock_one", { s: nm(byId(D.spot)) })),
       toolHref("speed") && ext("speed", "", t("l_speed"))].filter(Boolean);
     const el = $("#vLinks"); el.innerHTML = l.join(""); el.hidden = !l.length;
   }
+  renderVLinks();
   function renderExits() {
     // Answers show as they arrive, but only in the one row drawn from the start: the first exit found fills it right
     // away (the placeholder is a real row's height). Further rows, merging and ordering wait for every check and
@@ -464,7 +468,7 @@
     if (!NET.done || NET.hidden || NET.groups.some(g => g.proxy)) return;   // a proxy exit is already shown
     const cc = (NET.groups[0] || {}).cc;
     if (!WALLED[cc]) return;
-    const got = WALLED[cc].filter(id => { const r = R.get(id); return r && median(r.s) != null; }).map(id => nm(SVC.list.find(s => s.id === id)));
+    const got = WALLED[cc].filter(id => { const r = R.get(id); return r && median(r.s) != null; }).map(id => nm(byId(id)));
     if (got.length < 2) return;
     NET.hidden = t("r_proxied", { list: esc(got.slice(0, 4).join(", ")), c: esc(country(cc)) });
     renderNote();
@@ -775,7 +779,7 @@
   function verdict() {
     const local = segment(PACKS[pack] || []), global = segment(SVC.list);
     const uses = USES.map(([k, ids, good, ok]) => {
-      const sg = segment(ids.map(id => SVC.list.find(s => s.id === id)));
+      const sg = segment(ids.map(id => byId(id)));
       return sg.n ? { k, ids, md: sg.md, lost: sg.lost, st: useStatus(sg, good, ok) } : null;
     }).filter(Boolean);
     return { ...diagnose(local, global), local, global, lost: [...local.lost, ...global.lost], uses };
@@ -794,7 +798,7 @@
     // while testing, the same lines hold placeholders, so nothing moves when the verdict arrives
     $("#vText").textContent = v ? verdictText(v) : t("v_wait");
     // each use names the services it is judged on, and points at them in the field (hover, focus or tap)
-    const based = u => u.ids.map(id => nm(SVC.list.find(s => s.id === id))).join(t("v_join")) + (u.md != null ? ` · ${fmt(u.md)} ms` : "") +
+    const based = u => u.ids.map(id => nm(byId(id))).join(t("v_join")) + (u.md != null ? ` · ${fmt(u.md)} ms` : "") +
       (u.lost.length ? ` · ${t("tier_lost")}: ${u.lost.join(t("v_join"))}` : "");
     $("#vUses").innerHTML = v ? v.uses.map(u => `<button type="button" class="use s-${u.st}" data-ids="${u.ids.join(",")}" title="${esc(based(u))}" aria-label="${esc(t("use_" + u.k) + " " + t("st_" + u.st) + ": " + based(u))}">${esc(t("use_" + u.k))}<b>${esc(t("st_" + u.st))}</b></button>`).join("")
       : USES.map(([k]) => `<span class="use">${esc(t("use_" + k))}<b>…</b></span>`).join("");
