@@ -182,9 +182,12 @@ export const tone = rows => { const n = tally(rows); return n.better > n.worse ?
 // (a single run has its blips: with the home page's tolerance about 2 % of rows move between two runs a minute apart,
 // docs/compare.md); those few are named in the detail as likely blips. Otherwise the direction, the counts, the uses
 // that changed and the biggest changes. title: for a chat preview, the verdict and the biggest change by name.
+// Array.prototype.flat/flatMap are Safari 12+; these keep a Safari 11 visitor's compare link readable (2026-12-09 P7)
+const flat = a => a.reduce((out, x) => out.concat(x), []);
+const flatMap = (a, f) => a.reduce((out, x) => out.concat(f(x)), []);
 export function verdict(o, lang) {
   const t = strings(lang), sp = o.words !== "plain";
-  const rows = (o.groups || []).flatMap(g => g.rows), n = tally(rows), total = n.better + n.worse + n.same;
+  const rows = flatMap(o.groups || [], g => g.rows), n = tally(rows), total = n.better + n.worse + n.same;
   const moved = n.better + n.worse, uses = (o.uses || []).map(judge).filter(changed), stats = (o.stats || []).map(judge).filter(changed);
   const named = headline(rows, lang), usesText = uses.map(r => `${r.name} ${r.text ? r.text[0] + "→" + r.text[1] : ""}`.trim()).join(t.join);
   if (!uses.length && !stats.length && moved <= Math.max(2, Math.ceil(total * 0.08))) {
@@ -221,7 +224,12 @@ export function columns(groups) {
 const when = (ts, lang, sec) => new Date(ts).toLocaleString(T[lang] ? lang : "en", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", ...(sec ? { second: "2-digit" } : {}) });
 const gapText = (ms, lang) => {
   const s = Math.abs(ms) / 1000, [v, unit] = s < 90 ? [s, "second"] : s < 5400 ? [s / 60, "minute"] : s < 129600 ? [s / 3600, "hour"] : [s / 86400, "day"];
-  return new Intl.NumberFormat(T[lang] ? lang : "en", { style: "unit", unit, unitDisplay: "short", maximumFractionDigits: 0 }).format(Math.round(v));
+  const n = Math.round(v);
+  try {
+    const f = new Intl.NumberFormat(T[lang] ? lang : "en", { style: "unit", unit, unitDisplay: "short", maximumFractionDigits: 0 });
+    if (f.resolvedOptions().style === "unit") return f.format(n);   // Safari 14.1+
+  } catch (e) {}
+  return n + ({ second: "s", minute: "min", hour: "h", day: "d" })[unit];
 };
 
 /* ---------- the view ---------- */
@@ -298,7 +306,7 @@ export function compare(o) {
     const paint = (e, r) => { const k = tierOf(r); if (k) e.querySelectorAll("[data-tier]").forEach(x => x.style.setProperty("--msc-tier", `var(--${k})`)); };
     el.querySelectorAll(".msc-stat").forEach((e, i) => paint(e, stats[i]));
     el.querySelectorAll(".msc-use").forEach((e, i) => paint(e, uses[i]));
-    const all = lay.cols.flat().flatMap(g => g.rows);
+    const all = flatMap(flat(lay.cols), g => g.rows);
     el.querySelectorAll(".msc-g .msc-r").forEach((e, i) => {
       const w = barOf(all[i]), bar = e.querySelector(".msc-bar i");
       if (w) bar.style.width = (w * 50).toFixed(1) + "%"; else bar.remove();
