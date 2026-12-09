@@ -2,7 +2,7 @@
    when the tool has them, and the speed colors the tool names for its key numbers and uses), so it follows light
    and dark. The rows show the change only: green or red, as a bar from the middle; unchanged rows stay grey. Rows, group
    titles and the gaps between groups have fixed heights (compare.js SIZE), so a tool can reserve the space. */
-.msc,.msc-head{--msc-good:var(--good,#1a8a5a);--msc-bad:var(--bad,#d23a2f);--msc-a:color-mix(in srgb,var(--muted,#888) 75%,transparent)}
+.msc,.msc-head{--msc-good:var(--good,#1a8a5a);--msc-bad:var(--bad,#d23a2f);--msc-a:var(--muted,#888);--msc-a:color-mix(in srgb,var(--muted,#888) 75%,transparent)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.msc,.msc-head){--msc-good:var(--good,#3ecf8e);--msc-bad:var(--bad,#f56565)}}
 :root[data-theme="dark"] :is(.msc,.msc-head){--msc-good:var(--good,#3ecf8e);--msc-bad:var(--bad,#f56565)}
 .msc *,.msc-head *{box-sizing:border-box}
@@ -43,19 +43,19 @@
 .msc-stat.msc-up i{color:var(--msc-good)}.msc-stat.msc-dn i{color:var(--msc-bad)}
 /* everyday uses: one row of equal cells; a changed one shows before → after */
 .msc-uses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:12.5px}
-.msc-use{display:flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:8px;background:color-mix(in srgb,var(--soft,#8881) 70%,transparent);white-space:nowrap;overflow:hidden;min-width:0}
+.msc-use{display:flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:8px;background:var(--soft,#8881);background:color-mix(in srgb,var(--soft,#8881) 70%,transparent);white-space:nowrap;overflow:hidden;min-width:0}
 .msc-use em{font-style:normal;color:var(--muted,#666);overflow:hidden;text-overflow:ellipsis}
 .msc-use b{color:var(--msc-tier);font-weight:600}
 .msc-use .msc-ua{color:var(--muted,#666)}.msc-use small{color:var(--muted,#666)}
-.msc-use.msc-up{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--msc-good) 55%,transparent)}
-.msc-use.msc-dn{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--msc-bad) 55%,transparent)}
+.msc-use.msc-up{box-shadow:inset 0 0 0 1px var(--msc-good);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--msc-good) 55%,transparent)}
+.msc-use.msc-dn{box-shadow:inset 0 0 0 1px var(--msc-bad);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--msc-bad) 55%,transparent)}
 /* groups: in one column, two once the box is wide (compare.js columns() decides the split) */
 .msc-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 32px}
 .msc-col{display:flex;flex-direction:column;gap:14px;min-width:0}
 .msc-col+.msc-col>.msc-hd{display:none}
 .msc-g h3{height:30px;display:flex;align-items:flex-end;padding-bottom:5px;font-size:11.5px;font-weight:600;color:var(--muted,#666);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line,#8884)}
 /* a row: name · A · B · the change as a bar · the change in numbers */
-.msc-r{display:grid;grid-template-columns:minmax(64px,140px) 44px 44px minmax(48px,1fr) 116px;align-items:center;gap:0 10px;height:34px;border-bottom:1px solid color-mix(in srgb,var(--line,#8884) 50%,transparent);font-size:13px}
+.msc-r{display:grid;grid-template-columns:minmax(64px,140px) 44px 44px minmax(48px,1fr) 116px;align-items:center;gap:0 10px;height:34px;border-bottom:1px solid var(--line,#8884);border-bottom:1px solid color-mix(in srgb,var(--line,#8884) 50%,transparent);font-size:13px}
 .msc-hd{height:24px;margin-bottom:-14px;border-bottom:0;font-size:11px;font-weight:600;color:var(--muted,#666);letter-spacing:.03em}
 .msc-hd b{font:inherit;display:flex;justify-content:flex-end}
 .msc-bar-h{display:flex;justify-content:space-between;gap:6px;font-weight:500;white-space:nowrap;overflow:hidden}
@@ -74,7 +74,7 @@
 .msc-r:not(.msc-eq) .msc-n{font-weight:600}
 /* the bar: a line down the middle; left of it faster (green), right of it slower (red), longer the more times */
 .msc-bar{position:relative;height:14px}
-.msc-bar::before{content:"";position:absolute;left:50%;top:-10px;bottom:-11px;width:1px;background:color-mix(in srgb,var(--line,#8884) 90%,transparent)}
+.msc-bar::before{content:"";position:absolute;left:50%;top:-10px;bottom:-11px;width:1px;background:var(--line,#8884);background:color-mix(in srgb,var(--line,#8884) 90%,transparent)}
 .msc-bar i{position:absolute;top:2px;height:10px;border-radius:3px}
 .msc-up .msc-bar i{right:50%;background:var(--msc-good)}
 .msc-dn .msc-bar i{left:50%;background:var(--msc-bad)}
